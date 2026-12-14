@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title desc">
+  <title id="title">TrackVendas</title>
+  <desc id="desc">Símbolo azul de rastreamento e crescimento</desc>
+  <defs>
+    <linearGradient id="bg" x1="8" y1="4" x2="56" y2="60" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#1D2A42"/>
+      <stop offset="1" stop-color="#0B1220"/>
+    </linearGradient>
+    <linearGradient id="signal" x1="13" y1="47" x2="52" y2="15" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#26D07C"/>
+      <stop offset=".48" stop-color="#2588FF"/>
+      <stop offset="1" stop-color="#8BC5FF"/>
+    </linearGradient>
+    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="1.6" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="#07101E"/>
+  <rect x="3" y="3" width="58" height="58" rx="14" fill="url(#bg)" stroke="#2D4566" stroke-width="1.5"/>
+  <path d="M15 44.5 24 35l7 5.5L47.5 22" fill="none" stroke="url(#signal)" stroke-linecap="round" stroke-linejoin="round" stroke-width="5" filter="url(#glow)"/>
+  <circle cx="47.5" cy="22" r="4" fill="#8BC5FF" stroke="#0B1220" stroke-width="2"/>
+  <path d="M15 50h34" fill="none" stroke="#526B8D" stroke-linecap="round" stroke-width="2" opacity=".7"/>
+</svg>

@@ -1,0 +1,45 @@
+import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { afterEach, expect, it, vi } from "vitest";
+import { DashboardSettings } from "../components/DashboardSettings";
+import { IntegrationsPage } from "../pages/IntegrationsPage";
+const mock = vi.hoisted(() => ({ rename: vi.fn(), remove: vi.fn(), project: { id: "p1", name: "Operação", trackingDomains: [], checkoutDomains: [] } }));
+vi.mock("../lib/supabase", () => ({ supabase: null }));
+vi.mock("../store/TrackVendasContext", () => ({ useTrackVendas: () => ({ activeProject: mock.project, projects: [mock.project], renameProject: mock.rename, deleteProject: mock.remove, adAccounts: [], integrations: [{ id: "pixel", projectId: "p1", kind: "pixel", name: "Pixel", status: "connected", config: {} }], isDemo: true }) }));
+afterEach(() => { cleanup(); vi.clearAllMocks(); });
+it("renames the active dashboard and reports failure without losing the form", async () => {
+  mock.rename.mockRejectedValueOnce(new Error("Sem permissão"));
+  render(<DashboardSettings />);
+  fireEvent.click(screen.getByText("Renomear dashboard"));
+  fireEvent.change(screen.getByLabelText("Nome do dashboard"), { target: { value: "Nova operação" } });
+  fireEvent.click(screen.getByText("Salvar nome"));
+  await screen.findByText("Sem permissão");
+  expect(screen.getByLabelText("Nome do dashboard")).toHaveValue("Nova operação");
+  mock.rename.mockResolvedValueOnce(undefined);
+  fireEvent.click(screen.getByText("Salvar nome"));
+  await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument());
+  expect(mock.rename).toHaveBeenLastCalledWith("Nova operação");
+});
+it("requires the exact dashboard name before deletion and ignores outside clicks", async () => {
+  mock.remove.mockResolvedValue(undefined);
+  render(<DashboardSettings />);
+  fireEvent.click(screen.getByText("Excluir dashboard"));
+  const confirm = screen.getByText("Excluir definitivamente");
+  expect(confirm).toBeDisabled();
+  fireEvent.click(screen.getByRole("dialog").parentElement!);
+  expect(screen.getByRole("dialog")).toBeInTheDocument();
+  fireEvent.change(screen.getByLabelText("Digite o nome exato: Operação"), { target: { value: "Operação" } });
+  fireEvent.click(confirm);
+  await waitFor(() => expect(mock.remove).toHaveBeenCalledWith("Operação"));
+});
+it("keeps pixel form open when text selection ends on the backdrop", () => {
+  render(<IntegrationsPage />);
+  fireEvent.click(screen.getByText("Gerenciar pixels"));
+  const input = screen.getByLabelText("Nome do pixel");
+  fireEvent.change(input, { target: { value: "Meu pixel" } });
+  fireEvent.mouseDown(input);
+  const backdrop = screen.getByRole("dialog", { name: "Pixels + CAPI" }).parentElement!;
+  fireEvent.mouseUp(backdrop); fireEvent.click(backdrop);
+  expect(screen.getByLabelText("Nome do pixel")).toHaveValue("Meu pixel");
+  fireEvent.click(screen.getByRole("button", { name: "Fechar" }));
+  expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+});

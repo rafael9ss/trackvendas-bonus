@@ -1,0 +1,15 @@
+node_modules
+dist
+.env
+.env.*
+!.env.example
+!.env.demo
+.vercel
+.netlify
+supabase/.branches
+supabase/.temp
+coverage
+*.log
+*.tsbuildinfo
+# configuração de MCP com token
+.mcp.json

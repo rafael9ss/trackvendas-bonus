@@ -1,0 +1,16 @@
+.meta-profile-list { display: grid; gap: 10px; margin: 20px 0; }
+.meta-profile-option { display: flex !important; align-items: flex-start; gap: 12px; padding: 15px; border: 1px solid var(--border, #334155); border-radius: 12px; cursor: pointer; margin: 12px 0; }
+.meta-profile-option.is-selected { border-color: var(--accent, #60a5fa); background: rgba(96, 165, 250, .08); }
+.meta-profile-option input { width: 18px !important; height: 18px; margin: 3px 0 0; flex: 0 0 18px; }
+.meta-profile-option span { display: grid; gap: 5px; min-width: 0; overflow-wrap: anywhere; }
+.meta-profile-option small { color: var(--text-muted, #94a3b8); line-height: 1.5; }
+.meta-profile-panel { display: grid; gap: 12px; padding: 20px; margin: 20px 0; border: 1px solid var(--border, #334155); border-radius: 16px; }
+.meta-profile-panel h2, .meta-profile-panel p { margin: 0; }
+.meta-profile-panel__actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.meta-profile-panel select { width: 100%; max-width: 420px; padding: 12px; background: var(--surface, #0f172a); color: inherit; border: 1px solid var(--border, #334155); border-radius: 8px; }
+.meta-token-form { display: grid; gap: 14px; min-width: 0; padding: 18px; margin: 16px 0; border: 1px solid var(--border, #334155); border-radius: 12px; }
+.meta-token-form h3, .meta-token-form p { margin: 0; }
+.meta-token-form label { display: grid; gap: 8px; }
+.meta-token-form input { width: 100%; min-width: 0; box-sizing: border-box; padding: 12px; background: var(--surface, #0f172a); color: inherit; border: 1px solid var(--border, #334155); border-radius: 8px; }
+.meta-token-form small { color: var(--text-muted, #94a3b8); line-height: 1.5; }
+@media (max-width: 600px) { .meta-profile-panel__actions > button { width: 100%; justify-content: center; } .meta-profile-panel { padding: 16px; } }

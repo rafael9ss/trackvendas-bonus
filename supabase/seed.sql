@@ -1,0 +1,1 @@
+-- Dados de demonstração ficam no frontend. A base local começa vazia por segurança.

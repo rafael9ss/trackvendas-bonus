@@ -1,0 +1,7 @@
+.env
+.env.*
+.mcp.json
+.git
+node_modules
+dist
+supabase
